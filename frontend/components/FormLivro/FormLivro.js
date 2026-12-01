@@ -6,7 +6,7 @@ import Botao from "@/components/Botao/Botao";
 import Mensagem from "@/components/Mensagem/Mensagem";
 import styles from "./FormLivro.module.css";
 
-const VAZIO = { titulo: "", autor: "", ano: "",isbn:"",disponivel: "", genero_id: "", genero: "" };
+const VAZIO = { titulo: "", autor: "", ano: "", isbn: "", disponivel: "true", genero_id: "", genero: "" };
 
 export default function FormLivro({ generos, LivroInicial = VAZIO, aoSalvar }) {
   const [dados, setDados] = useState(LivroInicial);
@@ -41,7 +41,8 @@ export default function FormLivro({ generos, LivroInicial = VAZIO, aoSalvar }) {
     setSalvando(true);
     setMensagem("");
     try {
-      await aoSalvar(dados);
+      await aoSalvar({  ...dados,
+        disponivel: dados.disponivel === "true",});
     } catch (erro) {
       setMensagem(erro.message);
       setSalvando(false);
@@ -76,6 +77,7 @@ export default function FormLivro({ generos, LivroInicial = VAZIO, aoSalvar }) {
           type="number"
           value={dados.ano}
           onChange={mudar}
+          erro={erros.ano}
         />
       <Campo
         rotulo="Isbn (10 digitos)"
@@ -102,15 +104,15 @@ export default function FormLivro({ generos, LivroInicial = VAZIO, aoSalvar }) {
         ))}
       </Campo>
       <Campo
-        rotulo="Disponível"
-        id="disponivel"
-        name="disponivel"
-        value={dados.disponivel}
-        onChange={mudar}
-      >
-        <option value="true">Sim</option>
-        <option value="false">Não</option>
-      </Campo>
+      rotulo="Disponível"
+      id="disponivel"
+      name="disponivel"
+      value={dados.disponivel}
+      onChange={mudar}
+    >
+      <option value="true">Sim</option>
+      <option value="false">Não</option>
+    </Campo>
       <Botao type="submit" disabled={salvando}>
         {salvando ? "Salvando..." : "Salvar"}
       </Botao>

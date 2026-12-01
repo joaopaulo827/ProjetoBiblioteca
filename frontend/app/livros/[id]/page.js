@@ -32,6 +32,7 @@ export default function DetalheLivro() {
     setConfirmando(false);
 
     try {
+      await excluirLivro(id)
       router.push("/");
     } catch (e) {
       setErro(e.message);
@@ -61,14 +62,13 @@ export default function DetalheLivro() {
 
       <p className={styles.info}>
         {livro.autor} · Autor · {livro.ano} · Ano
-        · {livro.isbn} · ISBN
-      </p>
+        · {livro.isbn} · ISBN </p>
 
       <div className={styles.acoes}>
         <Botao
           variante="secundario"
           type="button"
-          onClick={() => router.back()}
+          onClick={() => router.push("/")}
         >
           ← Voltar
         </Botao>

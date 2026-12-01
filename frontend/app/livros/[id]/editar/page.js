@@ -27,7 +27,7 @@ export default function EditarLivro() {
   }, [id]);
 
   const salvar = async (dados) => {
-    console.log("Atualizar:", id, dados);
+    await atualizarLivro(id, dados)
     router.push(`/livros/${id}`);
   };
  
