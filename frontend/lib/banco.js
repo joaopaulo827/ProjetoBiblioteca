@@ -41,38 +41,6 @@ import {
     if (!usuario) throw erro(401, "Faça login para continuar.");
     return usuario;
   }
-
-  export async function listarGeneros() {
-    await esperar();
-    return ler(CHAVES.generos, generosIniciais);
-  }
-   
-  export async function criarGenero({ genero }) {
-    await esperar();
-    usuarioLogado();
-    if (!genero || genero.trim() === "")
-      throw erro(400, "O nome do gênero é obrigatório.");
-    const generos = ler(CHAVES.generos, generosIniciais);
-    const nova = { id: Date.now(), genero: genero.trim() };
-    gravar(CHAVES.generos, [...generos, nova]);
-    return nova;
-  }  
-
-  export async function listarLivros() {
-    await esperar();
-    return ler(CHAVES.livros, livrosIniciais);
-  }
-   
-  export async function buscarLivro(id) {
-    await esperar();
-    const livros = await listarLivros();
-  
-    const livro = livros.find((r) => r.id === Number(id));
-  
-    if (!livro) throw erro(404, "Livro não encontrado.");
-  
-    return livro;
-  }
   
   function montarLivro(dados) {
     if (!dados.titulo || dados.titulo.trim() === "")
@@ -97,41 +65,6 @@ import {
       genero_id: genero.id,
       genero: genero.genero,
     };
-  }
-
-  export async function criarLivro(dados) {
-    await esperar();
-    const usuario = usuarioLogado(); 
-    const nova = { id: Date.now(), ...montarLivro(dados), usuario_id: usuario.id };
-    const livros = ler(CHAVES.livros, livrosIniciais);
-    gravar(CHAVES.livros, [...livros, nova]);
-    return nova;
-  }
-   
-  export async function atualizarLivro(id, dados) {
-    await esperar();
-    usuarioLogado();
-    const livros = ler(CHAVES.livros, livrosIniciais);
-    const posicao = livros.findIndex((r) => r.id === Number(id));
-    if (posicao === -1) throw erro(404, "Livro não encontrado.");
-    const atualizada = { ...livros[posicao], ...montarLivro(dados) };
-    gravar(
-      CHAVES.livros,
-      livros.map((r, i) => (i === posicao ? atualizada : r)),
-    );
-    return atualizada;
-  }
-   
-  export async function excluirLivro(id) {
-    await esperar();
-    usuarioLogado();
-    const livros = ler(CHAVES.livros, livrosIniciais);
-    if (!livros.some((r) => r.id === Number(id)))
-      throw erro(404, "Livro não encontrado.");
-    gravar(
-      CHAVES.livros,
-      livros.filter((r) => r.id !== Number(id)),
-    );
   }
 
   export async function cadastrarUsuario({ nome, email, senha }) {
@@ -167,14 +100,15 @@ import {
     );
     return { token, nome: usuario.nome };
   }
-  export const listarCategorias = () => chamarApi("/categorias");
-  export const criarCategoria = (dados) =>
-    chamarApi("/categorias", { method: "POST", body: dados });
+  export const listarGeneros = () => chamarApi("/generos");
+
+  export const criarGenero= (dados) =>
+    chamarApi("/generos", { method: "POST", body: dados });
    
-  export const listarReceitas = () => chamarApi("/receitas");
-  export const buscarReceita = (id) => chamarApi(`/receitas/${id}`);
-  export const criarReceita = (dados) =>
-    chamarApi("/receitas", { method: "POST", body: dados });
-  export const atualizarReceita = (id, dados) =>
-    chamarApi(`/receitas/${id}`, { method: "PUT", body: dados });
-  export const excluirReceita = (id) => chamarApi(`/receitas/${id}`, { method: "DELETE" });
+  export const listarLivros = () => chamarApi("/livros");
+  export const buscarLivro = (id) => chamarApi(`/livros/${id}`);
+  export const criarLivro = (dados) =>
+    chamarApi("/livros", { method: "POST", body: dados });
+  export const atualizarLivro = (id, dados) =>
+    chamarApi(`/livros/${id}`, { method: "PUT", body: dados });
+  export const excluirLivro = (id) => chamarApi(`/livros/${id}`, { method: "DELETE" });
