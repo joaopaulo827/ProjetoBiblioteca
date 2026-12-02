@@ -89,7 +89,7 @@ export default function FormLivro({ generos, LivroInicial = VAZIO, aoSalvar }) {
       />        
       </div>
       <Campo
-        rotulo="Genero"
+        rotulo="Gênero"
         id="genero_id"
         name="genero_id"
         value={dados.genero_id}
