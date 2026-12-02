@@ -47,13 +47,13 @@ import {
     return ler(CHAVES.generos, generosIniciais);
   }
    
-  export async function criarGenero({ nome }) {
+  export async function criarGenero({ genero }) {
     await esperar();
     usuarioLogado();
-    if (!nome || nome.trim() === "")
+    if (!genero || genero.trim() === "")
       throw erro(400, "O nome do gênero é obrigatório.");
     const generos = ler(CHAVES.generos, generosIniciais);
-    const nova = { id: Date.now(), nome: nome.trim() };
+    const nova = { id: Date.now(), genero: genero.trim() };
     gravar(CHAVES.generos, [...generos, nova]);
     return nova;
   }  
