@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import FormGenero from "@/components/FormGenero/FormGenero";
 import RotaProtegida from "@/components/RotaProtegida/RotaProtegida";
-import { criarGenero } from "@/lib/banco";
+import { criarGenero } from "@/lib/banco-api";
 
 export default function NovoGenero() {
   const router = useRouter();

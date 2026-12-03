@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Carregando from "@/components/Carregando/Carregando";
 import FormLivro from "@/components/FormLivro/FormLivro";
 import RotaProtegida from "@/components/RotaProtegida/RotaProtegida";
-import { criarLivro, listarGeneros } from "@/lib/banco";
+import { criarLivro, listarGeneros } from "@/lib/banco-api";
  
 export default function NovoLivro() {
   const router = useRouter();
@@ -22,7 +22,7 @@ export default function NovoLivro() {
  
   return (
     <RotaProtegida>
-      <h1>Nova Livro</h1>
+      <h1>Novo Livro</h1>
       {generos ?(
       <FormLivro generos={generos} aoSalvar={salvar} />
     ) : (

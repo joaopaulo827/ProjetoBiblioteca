@@ -6,7 +6,7 @@ import Carregando from "@/components/Carregando/Carregando";
 import FormLivro from "@/components/FormLivro/FormLivro";
 import Mensagem from "@/components/Mensagem/Mensagem";
 import RotaProtegida from "@/components/RotaProtegida/RotaProtegida";
-import { atualizarLivro, buscarLivro, listarGeneros } from "@/lib/banco";
+import { atualizarLivro, buscarLivro, listarGeneros } from "@/lib/banco-api";
  
 export default function EditarLivro() {
   const { id } = useParams();

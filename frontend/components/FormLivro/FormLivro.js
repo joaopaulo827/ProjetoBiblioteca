@@ -6,7 +6,7 @@ import Botao from "@/components/Botao/Botao";
 import Mensagem from "@/components/Mensagem/Mensagem";
 import styles from "./FormLivro.module.css";
 
-const VAZIO = { titulo: "", autor: "", ano: "", isbn: "", disponivel: "true", genero_id: "", genero: "" };
+const VAZIO = { titulo: "", autor: "", ano: "", isbn: "", disponivel: "true", generoId: "", genero: "" };
 
 export default function FormLivro({ generos, LivroInicial = VAZIO, aoSalvar }) {
   const [dados, setDados] = useState(LivroInicial);
@@ -27,8 +27,10 @@ export default function FormLivro({ generos, LivroInicial = VAZIO, aoSalvar }) {
     if (!dados.ano || Number(dados.ano) < 1500) {
       novos.ano = "Informe um ano válido.";
     }
-    if (dados.genero_id === "") novos.genero_id = "Escolha uma Genero.";
-    if (dados.isbn==="") novos.isbn="Digite o isbn(10 digitos)"
+    if (dados.generoId === "") novos.generoId = "Escolha uma Genero.";
+    if (!/^(?:\d{10}|\d{13})$/.test(dados.isbn)) {
+      novos.isbn = "Informe um ISBN válido com 10 ou 13 dígitos.";
+    }
     return novos;
   };
 
@@ -90,18 +92,18 @@ export default function FormLivro({ generos, LivroInicial = VAZIO, aoSalvar }) {
       </div>
       <Campo
         rotulo="Gênero"
-        id="genero_id"
-        name="genero_id"
-        value={dados.genero_id}
+        id="generoId"
+        name="generoId"
+        value={dados.generoId}
         onChange={mudar}
-        erro={erros.genero_id}
+        erro={erros.generoId}
       >
         <option value="">Escolha...</option>
-        {generos.map((generos) => (
-          <option key={generos.id} value={generos.id}>
-            {generos.genero}
-          </option>
-        ))}
+      {generos.map((genero) => (
+      <option key={genero.id} value={genero.id}>
+        {genero.nome}
+      </option>
+      ))}
       </Campo>
       <Campo
       rotulo="Disponível"

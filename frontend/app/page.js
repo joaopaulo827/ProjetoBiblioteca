@@ -5,7 +5,7 @@ import CardLivro from "@/components/CardLivro/CardLivro";
 import Carregando from "@/components/Carregando/Carregando";
 import FiltroGeneros from "@/components/FiltroGeneros/FiltroGeneros";
 import Mensagem from "@/components/Mensagem/Mensagem";
-import { listarLivros, listarGeneros } from "@/lib/banco";
+import { listarLivros, listarGeneros } from "@/lib/banco-api";
 import styles from "./page.module.css";
 
 export default function PaginaInicial() {
@@ -29,9 +29,11 @@ export default function PaginaInicial() {
   if (erro) return <Mensagem tipo="erro">{erro}</Mensagem>;
 
   const visiveis =
-    generoSelecionado === 0
-      ? livros
-      : livros.filter((livro) => livro.genero_id === generoSelecionado);
+  generoSelecionado === 0
+    ? livros
+    : livros.filter(
+        (livro) => Number(livro.generoId) === Number(generoSelecionado)
+      );
 
   return (
     <>

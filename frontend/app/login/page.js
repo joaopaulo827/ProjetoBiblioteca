@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import Campo from "@/components/Campo/Campo";
 import Botao from "@/components/Botao/Botao";
 import Mensagem from "@/components/Mensagem/Mensagem";
-import { fazerLogin } from "@/lib/banco";
+import { fazerLogin } from "@/lib/banco-local";
 import { entrar } from "@/lib/sessao";
 import styles from "./login.module.css";
 

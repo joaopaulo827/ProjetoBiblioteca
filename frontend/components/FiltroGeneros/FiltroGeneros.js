@@ -1,5 +1,6 @@
+
 import styles from "./FiltroGeneros.module.css";
- 
+
 export default function FiltroGeneros({ generos, selecionada, aoMudar }) {
   return (
     <div className={styles.filtro}>
@@ -10,14 +11,19 @@ export default function FiltroGeneros({ generos, selecionada, aoMudar }) {
       >
         Todas
       </button>
-      {generos.map((generos) => (
+
+      {generos.map((genero) => (
         <button
-          key={generos.id}
+          key={genero.id}
           type="button"
-          className={selecionada === generos.id ? styles.ativo : styles.opcao}
-          onClick={() => aoMudar(generos.id)}
+          className={
+            selecionada === genero.id
+              ? styles.ativo
+              : styles.opcao
+          }
+          onClick={() => aoMudar(genero.id)}
         >
-          {generos.genero}
+          {genero.nome}
         </button>
       ))}
     </div>

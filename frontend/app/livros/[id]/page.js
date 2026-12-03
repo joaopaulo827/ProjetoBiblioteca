@@ -7,7 +7,7 @@ import Botao from "@/components/Botao/Botao";
 import Carregando from "@/components/Carregando/Carregando";
 import Mensagem from "@/components/Mensagem/Mensagem";
 import ModalConfirmacao from "@/components/ModalConfirmacao/ModalConfirmacao";
-import { buscarLivro, excluirLivro } from "@/lib/banco";
+import { buscarLivro, excluirLivro } from "@/lib/banco-api";
 import { useSessao } from "@/lib/sessao";
 import styles from "./detalhe.module.css";
 
@@ -56,12 +56,14 @@ export default function DetalheLivro() {
     <article className={styles.detalhe}>
       <Mensagem tipo="erro">{erro}</Mensagem>
 
-      <span className={styles.genero}>{livro.genero}</span>
+      <span className={styles.genero}>
+        {livro.genero?.nome}
+      </span>
 
       <h1>{livro.titulo}</h1>
 
       <p className={styles.info}>
-        {livro.autor} · Autor · {livro.ano} · Ano
+      {livro.autor} · Autor · {livro.ano} · Ano
         · {livro.isbn} · ISBN </p>
 
       <div className={styles.acoes}>
