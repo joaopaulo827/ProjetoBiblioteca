@@ -1,4 +1,5 @@
-import {chamarApi} from "@/lib/api"
+
+import { chamarApi } from "@/lib/api";
 
 export const listarGeneros = () => chamarApi("/generos");
 
@@ -20,6 +21,7 @@ export const excluirLivro = (id) =>
   chamarApi(`/livros/${id}`, { method: "DELETE" });
 
 export const cadastrarUsuario = (dados) =>
-    chamarApi("/usuarios", { method: "POST", body: dados });
-  export const fazerLogin = (dados) =>
-    chamarApi("/login", { method: "POST", body: dados });
+  chamarApi("/auth/cadastro", { method: "POST", body: dados });
+
+export const fazerLogin = (dados) =>
+  chamarApi("/auth/login", { method: "POST", body: dados });

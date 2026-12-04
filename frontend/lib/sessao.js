@@ -16,8 +16,17 @@ export function sair() {
 }
 
 export function pegarToken() {
+  if (typeof window === "undefined") return null;
+
   const texto = localStorage.getItem(CHAVE);
-  return texto ? JSON.parse(texto).token : null;
+
+  if (!texto) return null;
+
+  try {
+    return JSON.parse(texto).token;
+  } catch {
+    return null;
+  }
 }
 
 function assinar(avisar) {

@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import Botao from "@/components/Botao/Botao";
 import Campo from "@/components/Campo/Campo";
 import Mensagem from "@/components/Mensagem/Mensagem";
-import { cadastrarUsuario } from "@/lib/banco-local";
+import { cadastrarUsuario } from "@/lib/banco-api";
 import styles from "../login/login.module.css";
  
 export default function Cadastro() {

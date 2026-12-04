@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import Campo from "@/components/Campo/Campo";
 import Botao from "@/components/Botao/Botao";
 import Mensagem from "@/components/Mensagem/Mensagem";
-import { fazerLogin } from "@/lib/banco-local";
+import { fazerLogin } from "@/lib/banco-api";
 import { entrar } from "@/lib/sessao";
 import styles from "./login.module.css";
 
@@ -23,7 +23,7 @@ export default function Login() {
     setEnviando(true);
     try {
       const resposta = await fazerLogin({ email, senha });
-      entrar(resposta.token, resposta.nome);
+      entrar(resposta.token, resposta.usuario.nome);
       router.replace("/");
     } catch (e) {
       setErro(e.message);
