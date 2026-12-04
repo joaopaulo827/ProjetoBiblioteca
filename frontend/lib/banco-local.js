@@ -74,30 +74,34 @@ import {
     return livro;
   }
 
-  function montarLivro(dados) {
-    if (!dados.titulo || dados.titulo.trim() === "")
-      throw erro(400, "O título é obrigatório.");
-  
-    if (!dados.generoId)
-      throw erro(400, "O gênero é obrigatório.");
-  
-    const genero = ler(CHAVES.generos, generosIniciais).find(
-      (c) => c.id === Number(dados.generoId)
-    );
-  
-    if (!genero)
-      throw erro(400, "Gênero inválido.");
-  
-    return {
-      titulo: dados.titulo.trim(),
-      autor: dados.autor.trim(),
-      ano: Number(dados.ano),
-      isbn: dados.isbn.trim(),
-      disponivel: Boolean(dados.disponivel),
-      generoId: genero.id,
-      genero: genero.genero,
-    };
-  }
+function montarLivro(dados) {
+  if (!dados.titulo || dados.titulo.trim() === "")
+    throw erro(400, "O título é obrigatório.");
+
+  if (!dados.autor || dados.autor.trim() === "")
+    throw erro(400, "O autor é obrigatório.");
+
+  if (!dados.generoId)
+    throw erro(400, "O gênero é obrigatório.");
+
+  const genero = ler(CHAVES.generos, generosIniciais).find(
+    (c) => c.id === Number(dados.generoId)
+  );
+
+  if (!genero)
+    throw erro(400, "Gênero inválido.");
+
+  return {
+    titulo: dados.titulo.trim(),
+    autor: dados.autor.trim(),
+    ano: Number(dados.ano),
+    isbn: dados.isbn.trim(),
+    disponivel:
+      dados.disponivel === true || dados.disponivel === "true",
+    generoId: genero.id,
+    genero: genero.nome,
+  };
+}
 
   export async function criarLivro(dados) {
     await esperar();
@@ -107,20 +111,33 @@ import {
     return novo;
   }
 
-  export async function atualizarLivro(id, dados) {
-    await esperar();
-    usuarioLogado();
-    const livros = ler(CHAVES.livros, livrosIniciais);
-    const posicao = livros.findIndex((s) => s.id === Number(id));
-    if (posicao === -1) throw erro(404, "Livro não encontrado.");
-  
-    const atualizado = { ...livros[posicao], ...montarServico(dados) };
-    gravar(
-      CHAVES.livros,
-      livros.map((s, i) => (i === posicao ? atualizado : s)),
-    );
-    return atualizado;
-  }
+export async function atualizarLivro(id, dados) {
+  await esperar();
+  usuarioLogado();
+
+  const livros = ler(CHAVES.livros, livrosIniciais);
+
+  const posicao = livros.findIndex(
+    (s) => s.id === Number(id)
+  );
+
+  if (posicao === -1)
+    throw erro(404, "Livro não encontrado.");
+
+  const atualizado = {
+    ...livros[posicao],
+    ...montarLivro(dados),
+  };
+
+  gravar(
+    CHAVES.livros,
+    livros.map((s, i) =>
+      i === posicao ? atualizado : s
+    )
+  );
+
+  return atualizado;
+}
 
   export async function excluirLivro(id) {
     await esperar();

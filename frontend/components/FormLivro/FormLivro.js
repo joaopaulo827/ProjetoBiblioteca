@@ -34,22 +34,30 @@ export default function FormLivro({ generos, LivroInicial = VAZIO, aoSalvar }) {
     return novos;
   };
 
-  const enviar = async (event) => {
-    event.preventDefault();
-    const novos = validar();
-    setErros(novos);
-    if (Object.keys(novos).length > 0) return;
+const enviar = async (event) => {
+  event.preventDefault();
 
-    setSalvando(true);
-    setMensagem("");
-    try {
-      await aoSalvar({  ...dados,
-        disponivel: dados.disponivel === "true",});
-    } catch (erro) {
-      setMensagem(erro.message);
-      setSalvando(false);
-    }
-  };
+  const novos = validar();
+  setErros(novos);
+
+  if (Object.keys(novos).length > 0) return;
+
+  setSalvando(true);
+  setMensagem("");
+
+  try {
+    await aoSalvar({
+      ...dados,
+      ano: Number(dados.ano),
+      generoId: Number(dados.generoId),
+      disponivel: dados.disponivel === "true",
+    });
+  } catch (erro) {
+    setMensagem(erro.message);
+  } finally {
+    setSalvando(false);
+  }
+};
 
   return (
     <form className={styles.formulario} onSubmit={enviar} noValidate>

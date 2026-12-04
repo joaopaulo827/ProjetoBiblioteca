@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -6,9 +7,9 @@ import Botao from "@/components/Botao/Botao";
 import Mensagem from "@/components/Mensagem/Mensagem";
 import styles from "./FormGenero.module.css";
 
-const VAZIO = { genero: "" };
+const VAZIO = { nome: "" };
 
-export default function FormLivro({ GeneroInicial = VAZIO, aoSalvar }) {
+export default function FormGenero({ GeneroInicial = VAZIO, aoSalvar }) {
   const [dados, setDados] = useState(GeneroInicial);
   const [erros, setErros] = useState({});
   const [mensagem, setMensagem] = useState("");
@@ -22,8 +23,8 @@ export default function FormLivro({ GeneroInicial = VAZIO, aoSalvar }) {
   const validar = () => {
     const novos = {};
 
-    if (dados.genero.trim().length < 3) {
-      novos.genero = "Informe um gênero com pelo menos 3 letras.";
+    if (dados.nome.trim().length < 3) {
+      novos.nome = "Informe um gênero com pelo menos 3 letras.";
     }
 
     return novos;
@@ -55,11 +56,11 @@ export default function FormLivro({ GeneroInicial = VAZIO, aoSalvar }) {
 
       <Campo
         rotulo="Gênero"
-        id="genero"
-        name="genero"
-        value={dados.genero}
+        id="nome"
+        name="nome"
+        value={dados.nome}
         onChange={mudar}
-        erro={erros.genero}
+        erro={erros.nome}
       />
 
       <Botao type="submit" disabled={salvando}>
@@ -68,3 +69,4 @@ export default function FormLivro({ GeneroInicial = VAZIO, aoSalvar }) {
     </form>
   );
 }
+

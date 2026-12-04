@@ -26,7 +26,6 @@ export async function chamarApi(caminho, opcoes = {}) {
 
   const texto = await resposta.text();
 
-
   let dados = {};
 
   try {
@@ -35,14 +34,20 @@ export async function chamarApi(caminho, opcoes = {}) {
     dados = { erro: texto };
   }
 
-  if (!resposta.ok) {
-    throw new Error(
-      dados.mensagem ||
-      dados.message ||
-      dados.erro ||
-      `Erro HTTP ${resposta.status}`
-    );
-  }
+if (!resposta.ok) {
+  console.error("Erro na API:", {
+    status: resposta.status,
+    dadosEnviados: opcoes.body,
+    resposta: dados,
+  });
+
+  throw new Error(
+    dados.mensagem ||
+    dados.message ||
+    dados.erro ||
+    `Erro HTTP ${resposta.status}`
+  );
+}
 
   return dados;
 }
